@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manit's Neon Linktree</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            --neon-pink: #ff00cc;
+            --neon-blue: #00eaff;
+            --neon-purple: #a020f0;
+            --neon-green: #39ff14;
+            --neon-yellow: #ffe600;
+            --text-main: #fff;
+            --glow-pink: 0 0 8px #ff00cc, 0 0 16px #ff00cc, 0 0 32px #ff00cc;
+            --glow-blue: 0 0 8px #00eaff, 0 0 16px #00eaff, 0 0 32px #00eaff;
+            --glow-purple: 0 0 8px #a020f0, 0 0 16px #a020f0, 0 0 32px #a020f0;
+            --glow-green: 0 0 8px #39ff14, 0 0 16px #39ff14, 0 0 32px #39ff14;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            min-width: 100vw;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', 'Segoe UI', 'Arial', sans-serif;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+        .neon-glow {
+            position: fixed;
+            top: -30vh;
+            left: -30vw;
+            width: 160vw;
+            height: 160vh;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 30% 30%, #ff00cc44 0%, transparent 60%),
+                        radial-gradient(circle at 70% 70%, #00eaff33 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, #39ff1444 0%, transparent 60%);
+            filter: blur(60px);
+            opacity: 0.7;
+            animation: bgmove 12s linear infinite alternate;
+        }
+        @keyframes bgmove {
+            0% { transform: scale(1) translate(0,0); }
+            100% { transform: scale(1.1) translate(-5vw, -5vh); }
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(20, 20, 40, 0.85);
+            border-radius: 2rem;
+            box-shadow: 0 0 32px 8px #00eaff44, 0 0 8px 2px #ff00cc44;
+            padding: 2.5rem 2rem 2rem 2rem;
+            max-width: 350px;
+            width: 90vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00cc 0%, #00eaff 100%);
+            box-shadow: 0 0 24px 6px #ff00cc88, 0 0 32px 8px #00eaff88;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #fff;
+            border: 3px solid #39ff14;
+            animation: avatarGlow 2.5s ease-in-out infinite alternate;
+        }
+        @keyframes avatarGlow {
+            0% { box-shadow: 0 0 24px 6px #ff00cc88, 0 0 32px 8px #00eaff88; }
+            100% { box-shadow: 0 0 36px 12px #00eaffcc, 0 0 48px 16px #ff00cccc; }
+        }
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+            margin-bottom: 0.2rem;
+        }
+        .profile-desc {
+            font-size: 1.05rem;
+            color: var(--neon-blue);
+            text-shadow: var(--glow-blue);
+            margin-bottom: 0.2rem;
+            text-align: center;
+        }
+        .links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            background: rgba(30, 30, 60, 0.97);
+            border-radius: 1.2rem;
+            padding: 1.1rem 1.2rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 0 12px 2px #00eaff55, 0 0 4px 1px #ff00cc55;
+            transition: transform 0.18s cubic-bezier(.4,2,.6,1), box-shadow 0.18s, background 0.18s, color 0.18s;
+            position: relative;
+            overflow: hidden;
+        }
+        .link .icon {
+            font-size: 1.5em;
+            color: var(--neon-green);
+            text-shadow: var(--glow-green);
+            transition: color 0.18s, text-shadow 0.18s;
+        }
+        .link .label {
+            letter-spacing: 0.05em;
+            color: var(--neon-yellow);
+            text-shadow: var(--glow-purple);
+            transition: color 0.18s, text-shadow 0.18s;
+        }
+        .link:hover, .link:focus {
+            background: linear-gradient(90deg, #ff00cc 0%, #00eaff 100%);
+            color: #fff;
+            transform: scale(1.045) translateY(-2px);
+            box-shadow: 0 0 32px 8px #ff00cc99, 0 0 24px 6px #00eaff99, 0 0 8px 2px #39ff1499;
+        }
+        .link:hover .icon, .link:focus .icon {
+            color: #fff;
+            text-shadow: 0 0 12px #39ff14, 0 0 24px #00eaff;
+        }
+        .link:hover .label, .link:focus .label {
+            color: #fff;
+            text-shadow: 0 0 16px #ff00cc, 0 0 32px #00eaff;
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+                max-width: 98vw;
+            }
+            .profile-name {
+                font-size: 1.3rem;
+            }
+            .profile-desc {
+                font-size: 0.95rem;
+            }
+            .avatar {
+                width: 64px;
+                height: 64px;
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neon-glow"></div>
+    <main class="container">
+        <section class="profile">
+            <div class="avatar">💻</div>
+            <div class="profile-name">Manit</div>
+            <div class="profile-desc">Cyberpunk Coder. Welcome to my neon world.</div>
+        </section>
+        <nav class="links">
+            <a class="link" href="https://github.com/TECHINNNNNNNN/manit" target="_blank" rel="noopener noreferrer">
+                <span class="icon">💻</span>
+                <span class="label">GitHub</span>
+            </a>
+        </nav>
+    </main>
+    <script>
+        // Neon flicker effect for profile name
+        const name = document.querySelector('.profile-name');
+        function flicker() {
+            if (Math.random() > 0.85) {
+                name.style.opacity = 0.7 + Math.random() * 0.3;
+                name.style.textShadow = '0 0 8px #ff00cc, 0 0 24px #ff00cc, 0 0 48px #ff00cc';
+            } else {
+                name.style.opacity = 1;
+                name.style.textShadow = '0 0 8px #ff00cc, 0 0 16px #ff00cc, 0 0 32px #ff00cc';
+            }
+            requestAnimationFrame(flicker);
+        }
+        flicker();
+    </script>
+</body>
+</html>
